@@ -610,6 +610,7 @@ body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD
 /* The one !important in this file: Obsidian sets the size of a heading's # with one,
    and without an answer to it the mark grows as soon as the line is edited */
 body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header .cm-formatting-header {
+  padding-inline-end: calc(11px - 1ch + 0.1em); /* the real mark brings its own space */
   font-size: 12px !important;
 }
 
@@ -638,8 +639,9 @@ body:not(.is-phone) .hover-popover .markdown-preview-view.markdown-rendered > .m
   display: none;
 }
 
-/* While the caret is in the line the real # is there, so the drawn one steps back */
-body .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header.cm-active::before,
+/* While you write in the line the real # is there, so the drawn one steps back.
+   Without focus the app hides the real one, even if the caret still stands in the line. */
+body .markdown-source-view.mod-cm6 .cm-focused .cm-content > .cm-line.HyperMD-header.cm-active::before,
 body .markdown-source-view.mod-cm6:not(.is-live-preview) .cm-content > .cm-line.HyperMD-header::before,
 body.nott-marks-off:not(.is-phone) .markdown-preview-view.markdown-rendered > .markdown-preview-sizer > div > :is(h1, h2, h3, h4, h5, h6)::before,
 body.nott-marks-off:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header::before {
