@@ -338,6 +338,8 @@ body {
 
   /* Links and rules */
   --link-decoration-thickness: 1px;
+  --nott-link-line: var(--link-decoration) var(--link-decoration-thickness) color-mix(in srgb, currentcolor 40%, transparent);
+  --nott-link-line-hover: var(--link-decoration-hover) var(--link-decoration-thickness) currentcolor;
   --hr-color: var(--nott-line);
   --hr-thickness: 1px;
 
@@ -524,15 +526,15 @@ body {
   text-wrap: pretty;
 }
 
-.markdown-rendered a,
+.markdown-rendered :is(.internal-link, .external-link),
 .cm-s-obsidian .cm-underline {
-  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-decoration: var(--nott-link-line);
   text-underline-offset: 0.2em;
 }
 
-.markdown-rendered a:hover,
+.markdown-rendered :is(.internal-link, .external-link):hover,
 .cm-s-obsidian .cm-underline:hover {
-  text-decoration-color: currentcolor;
+  text-decoration: var(--nott-link-line-hover);
 }
 
 body.nott-headings-rose {
@@ -607,12 +609,21 @@ body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD
   white-space: pre;
 }
 
-/* The one !important in this file: Obsidian sets the size of a heading's # with one,
-   and without an answer to it the mark grows as soon as the line is edited */
+/* Obsidian gives the # of a line being edited the size of its heading, and will not have
+   that changed. It is zoomed back to 12px instead: 0.75 of the text, by the size of the level. */
 body:not(.is-phone) .markdown-source-view.mod-cm6 .cm-content > .cm-line.HyperMD-header .cm-formatting-header {
-  padding-inline-end: calc(11px - 1ch + 0.1em); /* the real mark brings its own space */
-  font-size: 12px !important;
+  zoom: var(--nott-mark);
+  width: calc(var(--nott-margin) / var(--nott-mark));
+  margin-inline-start: calc(-1 * var(--nott-margin) / var(--nott-mark));
+  padding-inline-end: calc(11px / var(--nott-mark) - 1ch + 0.1em); /* the real mark brings its own space */
 }
+
+.HyperMD-header-1 { --nott-mark: calc(0.75 / 1.75); }
+.HyperMD-header-2 { --nott-mark: calc(0.75 / 1.375); }
+.HyperMD-header-3 { --nott-mark: calc(0.75 / 1.125); }
+.HyperMD-header-4 { --nott-mark: 0.75; }
+.HyperMD-header-5 { --nott-mark: 0.8; }
+.HyperMD-header-6 { --nott-mark: calc(0.75 / 0.875); }
 
 body:not(.is-phone) .markdown-preview-sizer > div > h1::before,
 body:not(.is-phone) .cm-line.HyperMD-header-1::before { content: "#"; }
@@ -862,8 +873,7 @@ body:not(.is-phone) .markdown-source-view.mod-cm6.is-live-preview .cm-line:not(.
 .HyperMD-task-line[data-task="-"],
 .task-list-item[data-task="-"] {
   color: var(--nott-comment);
-  text-decoration-line: line-through;
-  text-decoration-thickness: 1px;
+  text-decoration: line-through;
 }
 
 .task-list-item-checkbox:is(
@@ -1564,12 +1574,13 @@ body:not(.nott-horizon-off) .mod-root .workspace-leaf-content[data-type="empty"]
     line-height: 1.55;
   }
 
+  /* Chromium's older names for break-after and break-inside */
   .print :is(h1, h2, h3, h4, h5, h6) {
-    break-after: avoid;
+    -webkit-column-break-after: avoid;
   }
 
   .print :is(pre, .callout, table, blockquote, .mermaid) {
-    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
   }
 
   .print .markdown-preview-view mark {
