@@ -1,0 +1,15 @@
+/* NOTT Rökkr without the Style Settings plugin.
+   Put this file into .obsidian/snippets and turn it on in Settings, Appearance, CSS snippets.
+   It works with the NOTT theme and changes its dark side from Nótt to Rökkr. */
+.theme-dark {
+  --nott-night: #181818;
+  --nott-base: #242424;
+  --nott-raised: #2a2a2a;
+  --nott-line: #363636;
+  --nott-selection: #423c5d;
+  --nott-muted: #747474;
+  --nott-fg: #eee;
+  --nott-fg2: #c2c2c2;
+  --nott-comment: #8f9cae;
+  --nott-horizon: var(--nott-horizon-rokkr);
+}

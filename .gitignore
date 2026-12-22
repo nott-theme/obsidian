@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+demo-vault/.obsidian/workspace*.json
+demo-vault/.obsidian/themes/
+demo-vault/.obsidian/snippets/
+demo-vault/.obsidian/plugins/
+demo-vault/.trash/
+demo-vault/.obsidian/community-plugins.json
+demo-vault/.obsidian/types.json

@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"g1","type":"group","x":-460,"y":-300,"width":620,"height":560,"label":"Before midnight"},
+		{"id":"n1","type":"text","x":-420,"y":-240,"width":260,"height":130,"text":"## 21:00\nTripod out, lens uncovered. Let it cool."},
+		{"id":"n2","type":"text","x":-130,"y":-240,"width":260,"height":130,"color":"5","text":"## 21:40\nArc in the north. Start the sequence."},
+		{"id":"n3","type":"file","x":-420,"y":-60,"width":550,"height":280,"file":"Field notes/Aurora, 18 December.md","color":"4"},
+		{"id":"n4","type":"file","x":410,"y":-300,"width":480,"height":300,"file":"Attachments/Ridge.png"},
+		{"id":"n5","type":"text","x":410,"y":60,"width":220,"height":120,"color":"1","text":"**Ice on the path.** Take the long way."},
+		{"id":"n6","type":"text","x":670,"y":60,"width":220,"height":120,"color":"6","text":"Send frames to [[Ingrid]]"},
+		{"id":"n7","type":"text","x":410,"y":210,"width":220,"height":90,"color":"2","text":"Red lamp only"},
+		{"id":"n8","type":"text","x":670,"y":210,"width":220,"height":90,"color":"3","text":"Batteries warm"}
+	],
+	"edges":[
+		{"id":"e1","fromNode":"n1","fromSide":"right","toNode":"n2","toSide":"left"},
+		{"id":"e2","fromNode":"n2","fromSide":"bottom","toNode":"n3","toSide":"top"},
+		{"id":"e3","fromNode":"n3","fromSide":"right","toNode":"n5","toSide":"left","color":"1","label":"on the way back"},
+		{"id":"e4","fromNode":"n4","fromSide":"bottom","toNode":"n6","toSide":"top"}
+	]
+}

@@ -1,0 +1,9 @@
+{
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "Attachments",
+  "showInlineTitle": true,
+  "readableLineLength": true,
+  "livePreview": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Field notes"
+}

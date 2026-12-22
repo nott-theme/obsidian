@@ -1,0 +1,20 @@
+filters:
+  and:
+    - file.inFolder("Field notes")
+views:
+  - type: table
+    name: Nights
+    order:
+      - file.name
+      - date
+      - tags
+      - observed
+    sort:
+      - property: date
+        direction: DESC
+  - type: cards
+    name: Cards
+    order:
+      - file.name
+      - date
+      - tags
